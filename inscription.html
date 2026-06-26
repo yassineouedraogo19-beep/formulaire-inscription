@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Inscription</title>
+</head>
+<body>
+  <h1>Formulaire d'inscription</h1>
+
+  <label>Nom : <input type="text" id="nom"></label><br><br>
+  <label>Email : <input type="text" id="email"></label><br>
+  <span id="erreur-email" style="color:red; display:none;">Email invalide</span><br><br>
+  <label>Mot de passe : <input type="password" id="mdp"></label><br>
+  <span id="erreur-mdp" style="color:red; display:none;">Mot de passe invalide</span><br><br>
+  <button onclick="validerFormulaire()">S'inscrire</button>
+
+  <script src="js/validation.js"></script>
+  <script>
+    function validerFormulaire() {
+      const email = document.getElementById('email').value;
+      const mdp = document.getElementById('mdp').value;
+      let ok = true;
+
+      if (!validerEmail(email)) {
+        document.getElementById('erreur-email').style.display = 'block';
+        ok = false;
+      } else {
+        document.getElementById('erreur-email').style.display = 'none';
+      }
+
+      if (!validerMotDePasse(mdp)) {
+        document.getElementById('erreur-mdp').style.display = 'block';
+        ok = false;
+      } else {
+        document.getElementById('erreur-mdp').style.display = 'none';
+      }
+
+      if (ok) alert('Inscription réussie !');
+    }
+  </script>
+</body>
+</html>
