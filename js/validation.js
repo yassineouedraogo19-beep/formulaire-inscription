@@ -1,1 +1,5 @@
-// Fichier de validation - sera rempli au fil des branches
+// Validation email
+function validerEmail(valeur) {
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regex.test(valeur);
+}
